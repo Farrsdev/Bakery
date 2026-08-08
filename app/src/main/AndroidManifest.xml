@@ -6,16 +6,46 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_crossylogo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/ic_crossylogo_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Bakery">
+        <activity
+            android:name=".ui.screen.user.HomeUser"
+            android:exported="false"
+            android:label="@string/title_activity_home_user"
+            android:theme="@style/Theme.Bakery" />
+        <activity
+            android:name=".ui.screen.user.UserTemplateScreen"
+            android:exported="false"
+            android:label="@string/title_activity_user_template_screen"
+            android:theme="@style/Theme.Bakery" />
+        <activity
+            android:name=".ui.NavController"
+            android:exported="false"
+            android:label="@string/title_activity_nav_controller"
+            android:theme="@style/Theme.Bakery" />
+        <activity
+            android:name=".ui.screen.auth.RegisterUi"
+            android:exported="false"
+            android:label="@string/title_activity_register_ui"
+            android:theme="@style/Theme.Bakery" />
+        <activity
+            android:name=".ui.screen.SplashScreen"
+            android:exported="false"
+            android:label="@string/title_activity_splash_screen"
+            android:theme="@style/Theme.Bakery" />
+        <activity
+            android:name=".ui.screen.LoginUI"
+            android:exported="false"
+            android:label="@string/title_activity_login_ui"
+            android:theme="@style/Theme.Bakery" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.Bakery">
+            android:theme="@style/Theme.App.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

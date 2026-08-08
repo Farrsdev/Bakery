@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Bakery</string>
+    <string name="title_activity_login_ui">LoginUI</string>
+    <string name="title_activity_splash_screen">SplashScreen</string>
+    <string name="title_activity_register_ui">RegisterUi</string>
+    <string name="title_activity_nav_controller">NavController</string>
+    <string name="title_activity_user_template_screen">UserTemplateScreen</string>
+    <string name="title_activity_home_user">HomeUser</string>
 </resources>
