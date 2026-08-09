@@ -1,102 +1,185 @@
 package com.example.bakery.ui.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import com.example.bakery.ui.screen.auth.LoginUi
 import com.example.bakery.ui.screen.auth.RegisterUi
 import com.example.bakery.ui.screen.user.UserTemplateScreen
-import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import com.example.bakery.ui.screen.admin.AdminOwnTemplateScreen
+import com.example.bakery.data.viewmodel.UserViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bakery.ui.screen.admin.AdminOwnTemplateScreen
+import com.example.bakery.utillity.ROLE
 
 @Composable
 fun BakeryApp() {
+    val userViewModel: UserViewModel = viewModel()
+    val context = LocalContext.current
+    
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    val isAuthScreen = currentRoute == "login" || currentRoute == "register"
+    val role = userViewModel.roleUser
     
-    // Tentukan indeks tab yang sedang aktif (0: Home, 1: Products, 2: Transaksi, 3: Profile)
-    val selectedIndex = when (currentRoute) {
-        "home" -> 0
-        "products" -> 1
-        "transaction" -> 2
-        "profile" -> 3
-        else -> 0
-    }
-
-    UserTemplateScreen(
-        showBars = !isAuthScreen,
-        selectedItem = selectedIndex,
-        onItemSelected = { index ->
-            val route = when (index) {
-                0 -> "home"
-                1 -> "products"
-                2 -> "transaction"
-                3 -> "profile"
-                else -> "home"
-            }
-            navController.navigate(route) {
-                popUpTo(navController.graph.startDestinationId) {
-                    saveState = true
-                }
-                launchSingleTop = true
-                restoreState = true
-            }
-        },
-        onGoToCart = {
-            // TODO: Arahkan ke halaman keranjang (cart)
-        }
-    ) {
+    if (role == null) {
         NavHost(
             navController = navController,
-            startDestination = "login" 
+            startDestination = "login"
         ) {
             composable("login") {
                 LoginUi(
+                    userVm = userViewModel,
                     onGoToRegist = { navController.navigate("register") },
                     onLoginSuccess = {
-                        navController.navigate("home") {
-                            popUpTo("login") { inclusive = true }
-                        }
+                        Toast.makeText(context, "Login berhasil!", Toast.LENGTH_SHORT).show()
                     }
                 )
             }
             composable("register") {
                 RegisterUi(
+                    userVm = userViewModel,
                     onGoToLogin = { navController.navigate("login") }
                 )
             }
-            
-            composable("home") {
-                // TODO: Ganti dengan HomeScreen sungguhan nanti
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Halaman Home")
+        }
+    } else if (role == ROLE.Admin || role == ROLE.Owner) {
+        val selectedIndex = when (currentRoute) {
+            "admin_dashboard" -> 0
+            "admin_sales" -> 1
+            "admin_analytics" -> 2
+            "admin_customers" -> 3
+            "admin_reports" -> 4
+            "admin_settings" -> 5 // Index Settings
+            "admin_logout" -> 6 // Index Logout
+            else -> 0
+        }
+
+        AdminOwnTemplateScreen(
+            selectedItem = selectedIndex,
+            onItemSelected = { index ->
+                val route = when (index) {
+                    0 -> "admin_dashboard"
+                    1 -> "admin_sales"
+                    2 -> "admin_analytics"
+                    3 -> "admin_customers"
+                    4 -> "admin_reports"
+                    5 -> "admin_settings"
+                    6 -> "admin_logout"
+                    else -> "admin_dashboard"
+                }
+                if (route == "admin_logout") {
+                    // Logika Logout
+                    // TODO: Reset user data di ViewModel
+                } else {
+                    navController.navigate(route) {
+                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
                 }
             }
-            composable("products") {
-                // TODO: Ganti dengan ProductsScreen sungguhan nanti
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Halaman Products")
+        ) {
+            NavHost(
+                navController = navController,
+                startDestination = "admin_dashboard"
+            ) {
+                composable("admin_dashboard") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Dashboard Admin")
+                    }
+                }
+                composable("admin_sales") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Sales Admin")
+                    }
+                }
+                composable("admin_analytics") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Analytics Admin")
+                    }
+                }
+                composable("admin_customers") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Customers List")
+                    }
+                }
+                composable("admin_reports") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Transaction Reports")
+                    }
+                }
+                composable("admin_settings") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Settings")
+                    }
                 }
             }
-            composable("transaction") {
-                // TODO: Ganti dengan TransactionScreen sungguhan nanti
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Halaman Riwayat Transaksi")
+        }
+    } else {
+        val selectedIndex = when (currentRoute) {
+            "home" -> 0
+            "products" -> 1
+            "transaction" -> 2
+            "profile" -> 3
+            else -> 0
+        }
+
+        UserTemplateScreen(
+            showBars = true,
+            selectedItem = selectedIndex,
+            onItemSelected = { index ->
+                val route = when (index) {
+                    0 -> "home"
+                    1 -> "products"
+                    2 -> "transaction"
+                    3 -> "profile"
+                    else -> "home"
                 }
+                navController.navigate(route) {
+                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
+            onGoToCart = {
+
             }
-            composable("profile") {
-                // TODO: Ganti dengan ProfileScreen sungguhan nanti
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Halaman Profil Pengguna")
+        ) {
+            NavHost(
+                navController = navController,
+                startDestination = "home"
+            ) {
+                composable("home") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Halaman Home User")
+                    }
+                }
+                composable("products") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Halaman Products User")
+                    }
+                }
+                composable("transaction") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Halaman Riwayat Transaksi")
+                    }
+                }
+                composable("profile") {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Halaman Profil Pengguna")
+                    }
                 }
             }
         }

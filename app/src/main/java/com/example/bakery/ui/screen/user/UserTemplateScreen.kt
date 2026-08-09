@@ -60,7 +60,7 @@ import com.example.bakery.ui.theme.LatarBawah
 import com.example.bakery.ui.theme.OranyeTombol
 import com.example.bakery.ui.theme.PillTerpilih
 
-data class BottomNavItem(
+data class NavItem(
     val label:String,
     val unselectedIcon: ImageVector,
     val selectedIcon:ImageVector,
@@ -76,11 +76,12 @@ fun UserTemplateScreen(
     onItemSelected: (Int) -> Unit = {}, 
     onGoToCart: () -> Unit = {},
     content: @Composable () -> Unit = {}
-) {    val items = listOf(
-        BottomNavItem("Home", Icons.Outlined.Home, Icons.Filled.Home),
-        BottomNavItem("Products", Icons.Outlined.BakeryDining, Icons.Filled.BakeryDining),
-        BottomNavItem("Home", Icons.AutoMirrored.Outlined.ReceiptLong, Icons.AutoMirrored.Filled.ReceiptLong),
-        BottomNavItem("Home", Icons.Outlined.Person, Icons.Filled.Person),
+) {    
+    val items = listOf(
+        NavItem("Home", Icons.Outlined.Home, Icons.Filled.Home),
+        NavItem("Products", Icons.Outlined.BakeryDining, Icons.Filled.BakeryDining),
+        NavItem("Home", Icons.AutoMirrored.Outlined.ReceiptLong, Icons.AutoMirrored.Filled.ReceiptLong),
+        NavItem("Home", Icons.Outlined.Person, Icons.Filled.Person),
     )
     
     Scaffold(
@@ -161,7 +162,7 @@ fun UserTemplateScreen(
 
 @Preview
 @Composable
-private fun Prev() {
+private fun PrevUser() {
     var selectedItem by remember { mutableIntStateOf(0) }
     UserTemplateScreen(selectedItem = selectedItem, onItemSelected = {i -> selectedItem = i})
 }

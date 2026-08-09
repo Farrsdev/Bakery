@@ -1,5 +1,6 @@
 package com.example.bakery.ui.screen.auth
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -29,6 +31,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -50,12 +54,33 @@ import com.example.bakery.ui.theme.KremTeksTombol
 import com.example.bakery.ui.theme.MerahLink
 import androidx.compose.ui.unit.sp
 import com.example.bakery.R
+import com.example.bakery.data.viewmodel.UserViewModel
 
 @Composable
-fun LoginUi(modif: Modifier = Modifier, onGoToRegist: () -> Unit = {}, onLoginSuccess: () -> Unit = {}) {
+fun LoginUi(modif: Modifier = Modifier, userVm: UserViewModel, onGoToRegist: () -> Unit = {}, onLoginSuccess: () -> Unit = {}) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    if(userVm.isLoading){
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+    }
+
+    LaunchedEffect(userVm.errorMsg) {
+        userVm.errorMsg?.let { pesanError ->
+            Toast.makeText(context, pesanError, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    LaunchedEffect(userVm.isLoginSuccess) {
+        if(userVm.isLoginSuccess){
+            Toast.makeText(context, "Login berhasil!", Toast.LENGTH_SHORT).show()
+            onLoginSuccess()
+        }
+    }
     
     Scaffold(
         modifier = modif.fillMaxSize()
@@ -107,7 +132,9 @@ fun LoginUi(modif: Modifier = Modifier, onGoToRegist: () -> Unit = {}, onLoginSu
                     onValueChange = {email = it},
                     placeholder = { Text("your@gmail.com") },
                     leadingIcon = { Icon(Icons.Default.Email, "", tint = CokelatTua) } ,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp, top = 4.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp, top = 4.dp),
                     shape = RoundedCornerShape(8.dp)
                 )
                 
@@ -123,7 +150,9 @@ fun LoginUi(modif: Modifier = Modifier, onGoToRegist: () -> Unit = {}, onLoginSu
                             Icon(if(showPassword) Icons.Default.Visibility else Icons.Default.VisibilityOff, "", tint = CokelatTua)
                         }
                     },
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp, top = 4.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp, top = 4.dp),
                     shape = RoundedCornerShape(8.dp)
                 )
                 
@@ -134,8 +163,12 @@ fun LoginUi(modif: Modifier = Modifier, onGoToRegist: () -> Unit = {}, onLoginSu
                 Spacer(Modifier.height(24.dp))
     
                 Button(
-                    onClick = onLoginSuccess,
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    onClick = { 
+                        userVm.login(email, password)
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = OranyeTombol,
                         contentColor = KremTeksTombol
@@ -166,10 +199,4 @@ fun LoginUi(modif: Modifier = Modifier, onGoToRegist: () -> Unit = {}, onLoginSu
             Spacer(Modifier.height(16.dp))
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun Prev() {
-    LoginUi()
 }

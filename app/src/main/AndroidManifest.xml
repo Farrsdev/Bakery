@@ -12,6 +12,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Bakery">
         <activity
+            android:name=".ui.screen.admin.AdminOwnerTemplateScreen"
+            android:exported="false"
+            android:label="@string/title_activity_admin_owner_template_screen"
+            android:theme="@style/Theme.Bakery" />
+        <activity
             android:name=".ui.screen.user.HomeUser"
             android:exported="false"
             android:label="@string/title_activity_home_user"
