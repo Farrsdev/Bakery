@@ -7,4 +7,5 @@
     <string name="title_activity_user_template_screen">UserTemplateScreen</string>
     <string name="title_activity_home_user">HomeUser</string>
     <string name="title_activity_admin_owner_template_screen">AdminOwnerTemplateScreen</string>
+    <string name="title_activity_card_product">CardProduct</string>
 </resources>

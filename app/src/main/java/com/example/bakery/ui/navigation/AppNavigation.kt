@@ -20,6 +20,7 @@ import com.example.bakery.ui.screen.admin.AdminOwnTemplateScreen
 import com.example.bakery.data.viewmodel.UserViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bakery.ui.screen.admin.AdminOwnTemplateScreen
+import com.example.bakery.ui.screen.user.HomeUser
 import com.example.bakery.utillity.ROLE
 
 @Composable
@@ -162,9 +163,7 @@ fun BakeryApp() {
                 startDestination = "home"
             ) {
                 composable("home") {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text("Halaman Home User")
-                    }
+                    HomeUser()
                 }
                 composable("products") {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

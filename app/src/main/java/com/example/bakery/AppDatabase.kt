@@ -5,8 +5,8 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.example.bakery.data.dao.UserDao
-import com.example.bakery.data.models.User
+import com.example.bakery.data.dao.*
+import com.example.bakery.data.models.*
 import com.example.bakery.utillity.TypeConverter
 import com.example.bakery.utillity.ROLE
 import androidx.sqlite.db.SupportSQLiteDatabase
@@ -14,11 +14,26 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-@Database(entities = [User::class], version = 4)
-
+@Database(
+    entities = [
+        User::class,
+        Category::class,
+        Product::class,
+        CartItem::class,
+        Order::class,
+        OrderItem::class,
+        Review::class
+    ],
+    version = 5
+)
 @TypeConverters(TypeConverter::class)
 abstract class AppDatabase: RoomDatabase() {
     abstract fun userDao(): UserDao
+    abstract fun categoryDao(): CategoryDao
+    abstract fun productDao(): ProductDao
+    abstract fun cartDao(): CartDao
+    abstract fun orderDao(): OrderDao
+    abstract fun reviewDao(): ReviewDao
     
     companion object{
         @Volatile private var INSTANCE: AppDatabase? = null
