@@ -17,15 +17,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
-import androidx.compose.material.icons.filled.BakeryDining
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.BakeryDining
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
+import androidx.compose.material.icons.filled.BakeryDining
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -72,7 +74,9 @@ data class NavItem(
 fun UserTemplateScreen(
     modif: Modifier = Modifier, 
     selectedItem: Int = 0, 
-    showBars: Boolean = true,
+    showBottomBar: Boolean = true,
+    isDetailScreen: Boolean = false,
+    onBackClick: () -> Unit = {},
     onItemSelected: (Int) -> Unit = {}, 
     onGoToCart: () -> Unit = {},
     content: @Composable () -> Unit = {}
@@ -80,14 +84,12 @@ fun UserTemplateScreen(
     val items = listOf(
         NavItem("Home", Icons.Outlined.Home, Icons.Filled.Home),
         NavItem("Products", Icons.Outlined.BakeryDining, Icons.Filled.BakeryDining),
-        NavItem("Home", Icons.AutoMirrored.Outlined.ReceiptLong, Icons.AutoMirrored.Filled.ReceiptLong),
-        NavItem("Home", Icons.Outlined.Person, Icons.Filled.Person),
+        NavItem("Transaction", Icons.AutoMirrored.Outlined.ReceiptLong, Icons.AutoMirrored.Filled.ReceiptLong),
+        NavItem("Profile", Icons.Outlined.Person, Icons.Filled.Person),
     )
-    
     Scaffold(
         topBar = {
-            if (showBars) {
-                TopAppBar(
+            TopAppBar(
                 title = {
                     Text(
                         text = "Crossy Bakery",
@@ -97,12 +99,22 @@ fun UserTemplateScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { /* TODO: Buka Menu Drawer */ }) {
-                        Icon(
-                            imageVector = Icons.Default.Menu,
-                            contentDescription = "Menu",
-                            tint = CokelatTua
-                        )
+                    if (isDetailScreen) {
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Back",
+                                tint = CokelatTua
+                            )
+                        }
+                    } else {
+                        IconButton(onClick = { /* TODO: Buka Menu Drawer */ }) {
+                            Icon(
+                                imageVector = Icons.Default.Menu,
+                                contentDescription = "Menu",
+                                tint = CokelatTua
+                            )
+                        }
                     }
                 },
                 actions = {
@@ -118,10 +130,9 @@ fun UserTemplateScreen(
                     containerColor = Color.Transparent
                 )
             )
-            }
         },
         bottomBar = {
-            if (showBars) {
+            if (showBottomBar) {
                 NavigationBar (
                 containerColor = LatarBawah
             ){ 

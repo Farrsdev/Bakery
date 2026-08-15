@@ -7,20 +7,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
 import com.example.bakery.ui.screen.auth.LoginUi
 import com.example.bakery.ui.screen.auth.RegisterUi
+import com.example.bakery.ui.screen.user.ProdukUser
+import com.example.bakery.ui.screen.user.DetailProdukUser
 import com.example.bakery.ui.screen.user.UserTemplateScreen
 import com.example.bakery.ui.screen.admin.AdminOwnTemplateScreen
 import com.example.bakery.data.viewmodel.UserViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bakery.data.viewmodel.CategoryViewModel
+import com.example.bakery.data.viewmodel.ProductViewModel
 import com.example.bakery.ui.screen.admin.AdminOwnTemplateScreen
 import com.example.bakery.ui.screen.user.HomeUser
+import com.example.bakery.ui.screen.user.ProdukUser
 import com.example.bakery.utillity.ROLE
 
 @Composable
@@ -136,9 +143,14 @@ fun BakeryApp() {
             "profile" -> 3
             else -> 0
         }
+        
+        // Sembunyikan baris navigasi atas/bawah jika sedang berada di layar Detail Produk
+        val isDetailProduct = currentRoute?.startsWith("detailProduct") == true
 
         UserTemplateScreen(
-            showBars = true,
+            showBottomBar = !isDetailProduct,
+            isDetailScreen = isDetailProduct,
+            onBackClick = { navController.popBackStack() },
             selectedItem = selectedIndex,
             onItemSelected = { index ->
                 val route = when (index) {
@@ -166,10 +178,32 @@ fun BakeryApp() {
                     HomeUser()
                 }
                 composable("products") {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text("Halaman Products User")
-                    }
+                    val catVm: CategoryViewModel = viewModel()
+                    val productVm: ProductViewModel = viewModel()
+                    ProdukUser(
+                        catVm = catVm, 
+                        produkVm = productVm,
+                        onGoToDetailProduct = {i ->
+                            navController.navigate("detailProduct/$i")
+                        }
+                    )
                 }
+                composable(
+                    route = "detailProduct/{productId}",
+                    arguments = listOf(navArgument("productId") { type = NavType.IntType })
+                ) { backStackEntry ->
+                    val productId = backStackEntry.arguments?.getInt("productId") ?: 0
+                    // Memanggil halaman Detail Produk
+                    DetailProdukUser(
+                        productId = productId,
+                        onAddToCart = { id, qty ->
+                            // TODO: Panggil fungsi ViewModel untuk masukkan ke Cart
+                            // Sementara ini kita sekadar kembali ke produk
+                            navController.popBackStack()
+                        }
+                    )
+                }
+                
                 composable("transaction") {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text("Halaman Riwayat Transaksi")

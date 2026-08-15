@@ -12,6 +12,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Bakery">
         <activity
+            android:name=".ui.screen.user.DetailProdukUser"
+            android:exported="false"
+            android:label="@string/title_activity_detail_produk_user"
+            android:theme="@style/Theme.Bakery" />
+        <activity
+            android:name=".ui.screen.user.ProductUser"
+            android:exported="false"
+            android:label="@string/title_activity_product_user"
+            android:theme="@style/Theme.Bakery" />
+        <activity
             android:name=".ui.component.CardProduct"
             android:exported="false"
             android:label="@string/title_activity_card_product"
