@@ -11,6 +11,7 @@ val MerahLink = Color(0xFFAA4728)        // Untuk teks tautan (link)
 val PillTerpilih = Color(0XFFFFB77D)     // Warna pil penanda bottom bar yang aktif
 val LatarBawah = Color(0XFFFFDBD0)       // Warna latar belakang bottom bar
 val LatarAtas = Color (0XFFFFEDE8)
+val WarnaDrawer = Color(0XFFFFEDE3)
 // Pemetaan warna default untuk MaterialTheme agar tetap sinkron
 val Purple80 = OranyeTombol
 val PurpleGrey80 = KremTeksTombol
